@@ -1,0 +1,84 @@
+header #circuit{background:var(--tint);color:var(--accent);gap:6px;padding-inline:11px}
+header #circuit:hover{background:var(--active);box-shadow:inset 0 0 0 1px var(--border-accent)}
+header #circuit svg{width:21px}
+@media(max-width:1350px){header{gap:3px;padding-inline:16px}header button{padding-inline:9px}#rename span{max-width:14vw}}
+@media(max-width:1180px){header .wide:not(#circuit) span{display:none}}
+@media(max-width:960px){header #circuit span{display:none}}
+@media(max-width:820px){header #rename,header .brand+i{display:none}}
+@media(max-width:671px){header{padding:0 7px;gap:2px}header .dark span,header i{display:none}header .wide,header #theme,header #circuit,header .dark{width:32px;padding:0 3px}header .dark b:last-child{display:none}}
+@media(max-width:465px){header .brand{font-size:0;gap:0}header .brand svg{width:29px}header{justify-content:space-between}}
+@media(max-width:370px){header{gap:0;padding:0 3px}header .wide,header #theme,header #circuit,header .dark{width:29px}header .space{display:none}}
+#modal:has(.circuitPanel){width:min(1060px,95vw);max-width:95vw;max-height:93dvh}
+#modal:has(.circuitPanel) .heading{margin-bottom:3px}
+#modal:has(.circuitPanel) .heading h2{font-size:21px;letter-spacing:0}
+.circuitPanel{--plot:#f8f9fd}
+[data-theme=dark] .circuitPanel{--plot:#151a27}
+.cTitle,.cMetrics,.cMetrics span,.cDetail,.cSteps,.cFoot,.cGrid h3{display:flex;align-items:center}
+.cTitle{justify-content:space-between;gap:10px}
+.cTitle strong{font-size:14px;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.cMetrics{gap:18px;font-size:13px;color:var(--secondary);margin:12px 0 14px}
+.cMetrics span{gap:6px}
+.cMetrics b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.cOk,.cSkip{margin-left:auto;font-size:12px;font-weight:650;padding:4px 9px;border-radius:8px}
+.cOk{color:#147751;background:#def8ed}
+[data-theme=dark] .cOk{color:#8ceac2;background:#153c36}
+.cSkip{background:var(--tint);color:var(--accent)}
+.cGrid{display:grid;grid-template-columns:23% minmax(0,1fr);gap:12px}
+.cGrid section{border-radius:13px;border:1px solid var(--line);background:var(--plot);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cGrid h3{margin:0;padding:13px 16px 4px;gap:8px;font-size:13px;font-weight:650;color:var(--secondary)}
+.cGrid h3 span{font-size:11px;font-weight:500;color:var(--muted)}
+.cGrid h3>svg{color:var(--accent);order:2}
+.cZoom{margin-left:auto;display:flex;order:3;gap:1px}
+.cZoom button{height:26px;width:27px;padding:0;color:var(--secondary)}
+.cResult h3{padding:8px 12px 3px 15px}
+.cGrid .cResult{position:relative}
+@media(max-width:370px){.cResult h3 span,.cResult h3>svg{display:none}}
+@media(max-height:810px) and (min-width:761px){
+ #modal:has(.circuitPanel) form{padding:15px 20px}
+ .cTitle{margin-top:-4px}
+ .cMetrics{margin:6px 0 10px}
+ .cDetail{min-height:60px}
+ .cFoot{margin-top:9px;padding-top:11px}
+ .cNote{padding:7px 10px}
+}
+.cOrigin>div{display:grid;place-items:center;flex:1;padding:9px 12px 20px}
+.cOrigin svg{height:100%;width:100%;max-height:310px;min-height:142px}
+#cScroll{display:flex;flex:1;overflow:auto;min-height:175px;max-height:48dvh;overscroll-behavior:contain;padding:0 3px 5px}
+#cScroll svg{display:block;margin:auto;flex-shrink:0;height:auto}
+
+#cScroll g[data-action]{cursor:pointer}
+.gateHalo{transition:fill-opacity .2s}
+#cScroll g[data-action]:hover .gateHalo{fill-opacity:.11}
+#cScroll g.highlight .gateHalo{fill-opacity:.18;stroke:var(--accent);stroke-dasharray:4 4}
+.cDetail{gap:20px;min-height:78px;font-size:13px;line-height:1.8;margin:5px 0}
+.cSteps{border:1px solid var(--line);border-radius:9px;padding:3px}
+.cSteps button{height:30px;padding:0 6px;font-size:12px;color:var(--accent)}
+.cSteps button:disabled{opacity:.42}
+#cStepLabel{min-width:57px;font-variant-numeric:tabular-nums}
+#cDescription{color:var(--secondary)}
+#cDescription span{color:var(--accent);font-weight:600;font-size:12px;margin-left:12px}
+.cNote{background:var(--sub);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.cFoot{gap:8px;flex-wrap:wrap;padding-top:15px;border-top:1px solid var(--line);margin-top:14px}
+.cFoot .primary{width:auto;padding-inline:18px}
+.cFoot .primary svg{fill:none}
+.cFoot button{font-size:13px}
+.cSave{color:var(--secondary);border:1px solid var(--line);padding:0 13px}
+@media(max-width:760px){
+ .cGrid{grid-template-columns:minmax(0,1fr)}
+ .cOrigin{display:none!important}
+ .cDetail{flex-direction:column;gap:8px;align-items:start;margin-top:14px}
+ #cScroll{max-height:40dvh}
+ .cMetrics{gap:10px;font-size:12px}
+ .cFoot .space{display:none}
+ .cFoot button,.cFoot .primary{height:36px;padding:0 9px;flex:1;gap:4px;font-size:12px}
+}
+@media(max-width:440px){
+ .cFoot .primary{flex:auto;width:100%}
+ .cMetrics{gap:7px}
+ .cMetrics span{font-size:11px;gap:3px}
+ .cMetrics b{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #modal:has(.circuitPanel)[open]{animation:circuit-enter .22s ease-out}
+ @keyframes circuit-enter{from{opacity:0;transform:translateY(8px) scale(.992)}}
+}

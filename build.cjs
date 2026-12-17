@@ -1,0 +1,5 @@
+const fs = require('fs')
+const read = file => fs.readFileSync(file,'utf8')
+const icons = require('./src/icons.json')
+const script = 'const icons='+JSON.stringify(icons)+';\n'+['model','boxes','operations','contract','groups','lessons','rules','transforms','view','value','ui','palette','workshop','experiment','circuit','circuit-ui','theme','input'].map(f=>read('src/'+f+'.js')).join('\n')
+fs.writeFileSync('index.html',read('src/base.html').replace('/*STYLE*/',()=>read('src/style.css')+'\n'+read('src/theme.css')+'\n'+read('src/circuit.css')).replace('/*APP*/',()=>script).replace('LICENSES',()=>read('src/LUCIDE-LICENSE.txt')))
